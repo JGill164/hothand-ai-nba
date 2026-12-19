@@ -1,0 +1,270 @@
+/* Use a single opaque background on frozen cells, including on hover. */
+.scroll {
+  isolation: isolate;
+  --header: #151619;
+  --cell: var(--panel);
+}
+.scroll:focus-visible {
+  outline-offset: -3px;
+}
+.scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.scroll tr:hover {
+  --cell: var(--row);
+}
+.scroll :is(td, th) {
+  background: var(--cell);
+}
+.scroll thead tr {
+  --cell: var(--header);
+}
+.scroll table:not(.player-table, .team-table) tr > :first-child,
+.scroll :is(.player-table, .team-table) tr > :nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.scroll .person small {
+  margin-top: 1px;
+  font-size: 11.5px;
+}
+.standings {
+  max-height: clamp(345px, 65dvh, 930px);
+  scroll-padding-block-start: 48px;
+}
+.standings thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 1px var(--line);
+}
+.standings :is(.player-table, .team-table) thead tr > :nth-child(2) {
+  z-index: 3;
+}
+.standings th {
+  padding-block: 0;
+}
+.standings :is(th, td) {
+  padding-inline: 13px;
+}
+.standings :is(td, th):last-child {
+  padding-right: 21px;
+}
+.standings :is(td, th):first-child {
+  padding-left: 21px;
+  font-size: 12px;
+}
+.directory-name,
+.win-rate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.win-rate {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.win-rate .track {
+  width: 60px;
+  height: 4px;
+}
+.win-rate .track i {
+  background: #a7b0c0;
+}
+.directory-name .bookmark {
+  color: #838894;
+}
+.directory-name .bookmark:hover,
+.directory-name .bookmark[aria-pressed='true'] {
+  color: var(--orange);
+}
+.sort-key {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.sort-key svg {
+  opacity: 0.55;
+}
+.sort-key:hover,
+[aria-sort] .sort-key {
+  color: var(--orange);
+}
+.sort-key:hover svg,
+[aria-sort] .sort-key svg {
+  opacity: 1;
+}
+.sort-key:focus-visible {
+  outline-offset: -2px;
+}
+.notes {
+  border-top: 1px solid var(--line);
+  padding: 0 21px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.notes summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+  padding-block: 13px;
+}
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+.notes summary:hover,
+.notes[open] summary {
+  color: var(--text);
+}
+.notes[open] summary svg {
+  transform: rotate(180deg);
+}
+.notes > div {
+  padding: 0 0 18px;
+  max-width: 88ch;
+}
+.notes p + p {
+  margin-top: 10px;
+}
+.directory-tools .search {
+  min-width: 208px;
+}
+.directory-tools .checkbox {
+  cursor: pointer;
+}
+@container page (max-width:1130px) {
+  .standings :is(td, th) {
+    padding-inline: 10px;
+  }
+  .directory-name {
+    gap: 6px;
+  }
+  .win-rate .track {
+    display: none;
+  }
+  .standings .player-table tr > :nth-child(2) {
+    box-shadow: 1px 0 var(--line);
+  }
+}
+@media (max-width: 800px) {
+  .standings :is(.team-table, .player-table) tr > :first-child {
+    display: none;
+  }
+  .standings :is(.team-table, .player-table) tr > :nth-child(2),
+  .scroll table:not(.player-table, .team-table, .quarters, .form-splits) tr > :first-child {
+    box-shadow: 1px 0 var(--line);
+    padding-inline: 14px;
+    white-space: normal;
+    max-width: 46vw;
+    min-width: 83px;
+    overflow-wrap: normal;
+  }
+  .standings :is(.team-table, .player-table) tr > :nth-child(2) {
+    min-width: min(46vw, 218px);
+  }
+  .scroll td:first-child .person {
+    min-width: min(36vw, 151px);
+  }
+  .scroll .person {
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .scroll .portrait {
+    width: 28px;
+    height: 28px;
+  }
+  .scroll .person small {
+    font-size: 11px;
+  }
+  .notes {
+    padding-inline: 16px;
+  }
+  .notes summary {
+    min-height: 46px;
+  }
+  .directory-name .bookmark {
+    width: 30px;
+  }
+  .directory-name .bookmark svg {
+    width: 15px;
+  }
+  .directory-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .directory-tools .search {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+  .directory-tools select {
+    min-width: 0;
+    width: 100%;
+    padding: 10px 6px;
+  }
+  .directory-tools label.checkbox {
+    grid-column: 1/-1;
+    padding: 4px 0;
+    min-height: 30px;
+  }
+  .directory-tools input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+  }
+  .team-name {
+    line-height: 1.3;
+  }
+}
+@media (max-width: 570px) {
+  .standings :is(.team-table, .player-table) tr > :nth-child(2) {
+    padding-inline: 9px;
+  }
+  .team-table .team-name {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .directory-name .person {
+    gap: 7px;
+  }
+  .standings .sort-key {
+    letter-spacing: 0.2px;
+    font-size: 10px;
+  }
+  .standings {
+    max-height: 62dvh;
+  }
+}
+@media (max-width: 425px) {
+  .directory-name .portrait {
+    display: none;
+  }
+  .directory-name .person {
+    min-width: 0;
+  }
+  .directory-name .bookmark {
+    width: 26px;
+  }
+  .directory-name b {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 365px) {
+  .directory-tools .search {
+    font-size: 12px;
+  }
+  .directory-tools select {
+    font-size: 12px;
+  }
+}

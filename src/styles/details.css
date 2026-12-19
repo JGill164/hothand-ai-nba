@@ -1,0 +1,271 @@
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.stat-line {
+  display: flex;
+  gap: 25px 44px;
+  flex-wrap: wrap;
+  padding: 8px 23px 24px;
+}
+select,
+input,
+.search {
+  background: #1b1b1e;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid #353941;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+}
+input::placeholder {
+  color: var(--muted);
+}
+input[type='checkbox'] {
+  min-height: 0;
+  accent-color: var(--orange);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  color: var(--muted);
+}
+.search:focus-within {
+  border-color: var(--orange);
+}
+.search input {
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: white;
+  background: none;
+  outline: 0;
+}
+.filters,
+.pager,
+.segments,
+.match-row,
+.leg-row,
+.list-row,
+.split-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters label:not(.search) {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.filters label :is(input, select) {
+  color: var(--text);
+}
+.filters select {
+  padding-right: 23px;
+}
+.filters label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 0;
+}
+.filters.in-panel,
+.matchup-filters {
+  align-items: flex-end;
+}
+.in-panel {
+  padding: 0 23px 23px;
+}
+.in-panel input {
+  width: 130px;
+}
+.segments {
+  background: #101012;
+  border-radius: 9px;
+  padding: 4px;
+  gap: 3px;
+}
+.segments button {
+  font-size: 12px;
+  font-weight: 580;
+  color: #a6adba;
+  min-width: 50px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.segments button.selected {
+  color: var(--text);
+  background: #323237;
+}
+.pager {
+  padding: 13px 18px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+.split-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1.4fr 1fr;
+  font-size: 13px;
+  padding: 12px 23px;
+  gap: 8px;
+}
+.split-row b {
+  text-align: right;
+}
+.track {
+  height: 6px;
+  border-radius: 8px;
+  background: #32363e;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  border-radius: 8px;
+}
+.chart {
+  margin: 0 23px 18px 15px;
+  font-size: 12px;
+}
+.chart small {
+  display: block;
+  margin: 9px 8px;
+}
+.chart-tip {
+  padding: 13px;
+  border-radius: 8px;
+  color: white;
+  background: #111218;
+  border: 1px solid var(--line);
+  line-height: 1.7;
+}
+.leg-row,
+.list-row,
+.match-row {
+  border-top: 1px solid var(--line);
+  padding: 13px 23px;
+  justify-content: space-between;
+}
+.list-row {
+  font-size: 13px;
+}
+.leg-row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.leg-row b,
+.leg-row small {
+  display: block;
+}
+.leg-row > span {
+  font-size: 14px;
+  display: grid;
+  gap: 4px;
+}
+.match-row {
+  width: 100%;
+  font-size: 13px;
+}
+.match-row span {
+  color: var(--orange);
+}
+.match-row:hover {
+  background: #22252b;
+}
+.match-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(70px, 0.8fr) 1fr;
+  padding: 25px 16px;
+  align-items: center;
+  text-align: center;
+}
+.side-summary,
+.game-middle {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.side-summary strong {
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+.side-summary a:hover {
+  color: var(--orange);
+}
+.side-summary:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+.game-middle {
+  grid-column: 2;
+  grid-row: 1;
+}
+.game-middle b {
+  font-size: 16px;
+  color: #c2c6ce;
+}
+.matchup-track {
+  height: 9px;
+  margin: 0 10%;
+  background: #5897f1;
+}
+dialog {
+  border: 1px solid #3c404a;
+  border-radius: var(--radius);
+  color: inherit;
+  padding: 0;
+  width: min(860px, 95vw);
+  max-height: 90dvh;
+  background: var(--panel);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #050609c9;
+  backdrop-filter: blur(6px);
+}
+.game-detail .panel-head:first-child {
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  background: #171719fa;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+}
+.game-detail .match-hero {
+  padding: 12px 8px 20px;
+}
+.game-detail .loading {
+  padding: 18px;
+}
+.game-detail .loading i {
+  height: 120px;
+}
+.quarters {
+  font-size: 13px;
+}
+.box-table td,
+.box-table th {
+  padding: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.box-table td:first-child,
+.box-table th:first-child {
+  padding-left: 20px;
+}
+.box-table sup {
+  color: var(--orange);
+}

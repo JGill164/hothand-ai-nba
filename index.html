@@ -1,1 +1,21 @@
-<div id="root"></div><script type="module" src="/src/main.jsx"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta
+      name="description"
+      content="NBA scoreboards, box scores, current rosters and transparent player and team forecasts."
+    />
+    <title>HotHand Analytics · NBA</title>
+    <link rel="icon" type="image/svg+xml" href="/hh.svg" />
+    <link rel="preload" href="/data/rosters.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/season.json" as="fetch" crossorigin />
+    <link rel="preload" href="/data/scores.json" as="fetch" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

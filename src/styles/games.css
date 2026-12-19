@@ -1,0 +1,337 @@
+.reports {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.report {
+  container: report / inline-size;
+}
+.report-info,
+.report-score,
+.report-score > div,
+.odds-meta,
+.odds-pair,
+.odds-pair > div,
+.record-summary,
+.results-sequence,
+.picks-clear {
+  display: flex;
+  align-items: center;
+}
+.report-info {
+  gap: 10px;
+  justify-content: space-between;
+  padding: 17px 18px 0;
+  font-size: 12px;
+}
+.report-info small {
+  font-size: 11px;
+  text-align: right;
+}
+.report-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  padding: 17px 18px 20px;
+}
+.report-score > div {
+  gap: 7px;
+}
+.report-score > div:nth-child(2) {
+  flex-direction: row-reverse;
+  grid-column: 3;
+}
+.report-score > small {
+  grid-column: 2;
+  grid-row: 1;
+}
+.report-score strong {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+  margin-left: auto;
+  font-weight: 680;
+}
+.report-score > div:nth-child(2) strong {
+  margin: 0 auto 0 0;
+}
+.report-body {
+  position: relative;
+}
+.report-body .more {
+  min-height: 49px;
+  padding-inline: 18px;
+}
+.report-body .update-time {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  font-size: 11px;
+}
+.report-body .scroll {
+  border-bottom: 1px solid var(--line);
+}
+.report-body .empty {
+  border-radius: 0;
+  border-block: 1px solid var(--line);
+  padding: 16px;
+  font-size: 13px;
+}
+.report-body table {
+  font-size: 12.5px;
+}
+.report-body :is(td, th) {
+  padding: 13px 7px;
+}
+.report-body :is(td, th):first-child {
+  padding-left: 18px;
+  white-space: normal;
+}
+.report-body :is(td, th):last-child {
+  padding-right: 18px;
+}
+.report-body td:first-child a {
+  font-weight: 560;
+}
+.report-body td:first-child a:hover {
+  color: var(--orange);
+}
+.report-body td small {
+  font-size: 10px;
+  margin-left: 3px;
+}
+.report-body th {
+  font-size: 10.5px;
+}
+.leader-loading {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 24px 18px;
+}
+.leader-loading i {
+  height: 38px;
+  border-radius: 5px;
+}
+.leader-loading i:last-child {
+  grid-column: 1;
+}
+.odds.match-row {
+  display: grid;
+  gap: 11px;
+  padding: 16px 18px;
+}
+.odds .odds-meta {
+  font-size: 12px;
+  gap: 6px;
+  color: var(--muted);
+}
+.odds .odds-meta span {
+  margin-right: auto;
+  color: inherit;
+}
+.odds-pair {
+  gap: 10px;
+  justify-content: space-between;
+}
+.odds-pair > div {
+  gap: 7px;
+}
+.odds-pair > div:nth-child(2) {
+  flex-direction: row-reverse;
+}
+.odds-pair strong {
+  font-size: 15px;
+  font-weight: 640;
+}
+.odds-pair b {
+  color: var(--muted);
+  font-size: 12px;
+}
+.odds-line {
+  background: #92a4bb;
+  border-radius: 4px;
+  height: 5px;
+  overflow: hidden;
+}
+.odds-line i {
+  display: block;
+  background: var(--orange);
+  height: 100%;
+  border-right: 2px solid var(--panel);
+}
+.odds:hover .odds-meta {
+  color: var(--orange);
+}
+.report .odds {
+  border-bottom: 1px solid var(--line);
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+}
+.pick-grid .odds {
+  border-right: 1px solid var(--line);
+}
+.upcoming .footnote {
+  border-top: 1px solid var(--line);
+}
+.picks-clear {
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.picks-clear button {
+  white-space: nowrap;
+  min-height: 32px;
+}
+.record-summary {
+  padding: 0 21px 20px;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+.record-summary b {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+.results-sequence {
+  gap: 4px;
+}
+.results-sequence span {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 710;
+  width: 24px;
+  height: 25px;
+  border-radius: 4px;
+}
+.picked {
+  color: var(--good);
+  background: #19352e;
+}
+.missed {
+  color: var(--red);
+  background: #402329;
+}
+.quarters td:last-child {
+  color: var(--orange);
+}
+.box-table td:first-child {
+  font-weight: 550;
+}
+.box-dialog {
+  scrollbar-color: #45474b var(--panel);
+  scrollbar-width: thin;
+}
+@container page (max-width:1220px) {
+  .reports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container page (max-width:800px) {
+  .reports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-summary {
+    padding-inline: 16px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .picks-clear {
+    font-size: 12px;
+  }
+  .results-sequence span {
+    width: 21px;
+    height: 22px;
+  }
+}
+@container report (max-width:375px) {
+  .report-score {
+    padding-inline: 13px;
+    gap: 8px;
+  }
+  .report-score > div {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .report-score strong {
+    font-size: 21px;
+  }
+  .report-score .logo {
+    max-width: 29px;
+    max-height: 29px;
+  }
+  .report-body :is(td, th) {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .report-body th {
+    font-size: 10px;
+  }
+  .report-body .update-time {
+    font-size: 10px;
+    max-width: 40%;
+    bottom: 12px;
+    text-align: right;
+  }
+}
+@media (max-width: 570px) {
+  .box-dialog {
+    max-height: 95dvh;
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .game-detail .panel-head:first-child {
+    padding: 8px 15px;
+  }
+  .box-table :is(th, td):first-child {
+    width: min(36vw, 140px);
+    min-width: min(36vw, 140px);
+  }
+  .quarters :is(td, th) {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+  .box-table :is(td, th) {
+    padding: 11px 9px;
+  }
+  .game-detail .footnote {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+.odds .logo:not(:has(img)),
+.report-score .logo:not(:has(img)) {
+  display: none;
+}
+.report-body .update-time {
+  white-space: normal;
+}
+
+.box-scroll {
+  max-height: 66dvh;
+  scroll-padding-top: 40px;
+}
+.box-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.scroll .box-table thead tr > th:first-child {
+  z-index: 3;
+}
+.box-scroll .box-table thead th {
+  box-shadow: 0 1px var(--line);
+}
+@media (max-width: 570px) {
+  .box-scroll .box-table :is(td, th):first-child {
+    min-width: min(38vw, 146px);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HotHand · Install dependencies",
+      "type": "shell",
+      "command": "npm ci",
+      "problemMatcher": []
+    },
+    {
+      "label": "HotHand · Run app and API",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "HotHand · Test",
+      "type": "npm",
+      "script": "test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "HotHand · Build",
+      "type": "npm",
+      "script": "build",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    },
+    { "label": "HotHand · Refresh data", "type": "npm", "script": "sync", "problemMatcher": [] },
+    { "label": "HotHand · Backtest", "type": "npm", "script": "backtest", "problemMatcher": [] }
+  ]
+}

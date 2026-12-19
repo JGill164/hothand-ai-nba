@@ -1,0 +1,283 @@
+@media (max-width: 800px) {
+  :root {
+    --gutter: 17px;
+    --gap: 16px;
+    --bar: 60px;
+  }
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .power .panel-head {
+    padding-block: 18px 10px;
+  }
+  .power-row {
+    gap: 13px;
+    font-size: 14px;
+    min-height: 51px;
+  }
+  .filters .search {
+    min-width: 220px;
+  }
+  td,
+  th {
+    padding-inline: 12px;
+  }
+  .panel-head {
+    padding: 18px 17px;
+  }
+  td:first-child,
+  th:first-child {
+    padding-left: 17px;
+  }
+  td:last-child,
+  th:last-child {
+    padding-right: 17px;
+  }
+  .list-row,
+  .match-row,
+  .stat-line,
+  .footnote,
+  .note,
+  .leg-row,
+  .in-panel {
+    padding-inline: 17px;
+  }
+  .section-heading small span {
+    display: none;
+  }
+  .icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 570px) {
+  :root {
+    --gutter: 14px;
+    --gap: 15px;
+  }
+  .section-heading small {
+    font-size: 11px;
+  }
+  main {
+    padding-top: 20px;
+  }
+  .section-heading h1 {
+    font-size: 23px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .power-row {
+    font-size: 12px;
+    gap: 8px;
+    min-height: 47px;
+  }
+  .power-row strong {
+    margin-left: 4px;
+  }
+  .stat-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat strong {
+    font-size: 23px;
+  }
+  .person {
+    gap: 9px;
+  }
+  .player-table td,
+  .team-table td {
+    padding-block: 10px;
+  }
+  .player-table .portrait {
+    width: 30px;
+    height: 30px;
+  }
+  .filters {
+    gap: 9px;
+  }
+  .filters .search {
+    flex-basis: 100%;
+  }
+  .filters > select {
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  .filters.in-panel label,
+  .matchup-filters label {
+    width: 100%;
+  }
+  .in-panel input {
+    width: 100%;
+  }
+  .filters.in-panel button {
+    width: 100%;
+  }
+  .filters label.checkbox {
+    width: auto;
+  }
+  .leg-row .person {
+    flex-basis: 100%;
+  }
+  .match-hero {
+    padding-inline: 8px;
+    grid-template-columns: 1fr minmax(56px, 0.7fr) 1fr;
+  }
+  .game-middle {
+    gap: 4px;
+  }
+  .game-middle b {
+    font-size: 14px;
+  }
+  .game-middle small {
+    font-size: 10px;
+  }
+  .side-summary a {
+    font-size: 12px;
+  }
+  footer {
+    gap: 4px 15px;
+    font-size: 11px;
+  }
+  footer a {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  .power-row .rank {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 570px) {
+  .stat-line.trio {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .trio .stat small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 1210px) {
+  .feature-grid,
+  .tracker-grid {
+    gap: 15px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(330px, 1fr);
+  }
+  .top-index {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .feature-grid,
+  .tracker-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spotlight {
+    min-height: 335px;
+  }
+}
+@media (max-width: 640px) {
+  .research-nav,
+  .tabs {
+    gap: 17px;
+    scrollbar-width: none;
+  }
+  .tabs {
+    padding: 0 16px;
+  }
+  .spotlight {
+    min-height: 303px;
+  }
+  .hero-line {
+    padding-block: 12px;
+  }
+  .hero-actions .primary {
+    font-size: 11px;
+  }
+  .hero-actions {
+    gap: 5px;
+  }
+  .top-index .panel-head {
+    padding: 14px 0 9px;
+  }
+  .hero-copy .team-name {
+    margin-block: 10px 14px;
+  }
+  .hero-copy {
+    padding: 10px 4.7% 16px;
+    width: 66%;
+  }
+  .hero-arrows .icon {
+    width: 31px;
+    height: 31px;
+  }
+  .hero-line .stat:first-child {
+    padding-right: 5%;
+  }
+  .hero-line .stat small,
+  .eyebrow {
+    font-size: 9.5px;
+  }
+  .hero-line .stat strong {
+    font-size: 21px;
+  }
+  .index-row {
+    min-height: 57px;
+  }
+  .tracker-grid .power-row {
+    min-height: 48px;
+  }
+}
+@media (max-width: 365px) {
+  .hero-line .stat strong {
+    font-size: 18px;
+  }
+  .hero-line em {
+    font-size: 11px;
+  }
+  .hero-actions .primary {
+    font-size: 11px;
+    padding-inline: 7px;
+    gap: 3px;
+  }
+  .hero-top .eyebrow {
+    letter-spacing: 0.7px;
+  }
+  .hero-copy .team-name {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 570px) {
+  .form-splits th {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .form-splits td {
+    font-size: 12px;
+  }
+  .form-splits td,
+  .form-splits th {
+    padding: 11px 6px;
+  }
+  .form-splits td:first-child,
+  .form-splits th:first-child {
+    padding-left: 12px;
+    white-space: normal;
+  }
+  .form-splits td:last-child,
+  .form-splits th:last-child {
+    padding-right: 12px;
+  }
+}

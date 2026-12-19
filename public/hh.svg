@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99 64" role="img" aria-label="HotHand">
+  <title>HotHand interlocking HH</title>
+  <g transform="translate(15 2) skewX(-14)" fill="#ff5c22">
+    <path d="M0 0H14V17Q20 19 26 20V0H40V28Q20 28 0 20Z"/>
+    <path d="M43 0H57V20Q63 19 69 17V0H83V20Q63 28 43 28Z"/>
+    <path d="M0 23.5Q20 31.5 40 31.5V37L26 46V39Q20 38 14 36V60H0Z"/>
+    <path d="M43 31.5Q63 31.5 83 23.5V60H69V36Q63 38 57 39V60H43V48L40 50V60H26V50L43 39Z"/>
+  </g>
+</svg>

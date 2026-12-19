@@ -1,0 +1,249 @@
+.research-nav {
+  padding: 2px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.threshold,
+.opponent,
+.dna-profile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 0 21px 19px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.threshold input {
+  min-height: 0;
+  accent-color: var(--accent);
+  flex: 1;
+  max-width: 240px;
+  padding: 0;
+}
+.threshold b {
+  color: var(--orange);
+}
+.watch-row .person {
+  min-width: 32%;
+}
+.watch-row {
+  flex-wrap: wrap;
+}
+.signals {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.panel > .signals:not(:empty) {
+  padding: 0 21px 17px;
+}
+.tag {
+  border: 1px solid #266352;
+  background: #152d28;
+  color: #65dfb8;
+  display: inline-block;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 580;
+  padding: 5px 9px;
+}
+.tag.cooling {
+  color: var(--red);
+  border-color: #603237;
+  background: #361e24;
+}
+.tag.spike {
+  color: #ffad78;
+  background: #382419;
+  border-color: #63432d;
+}
+.minor {
+  font-size: 15px;
+  margin: 0 21px 8px;
+}
+.note b,
+.dna-row b {
+  color: var(--text);
+}
+.dna-row {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  grid-template-columns: minmax(80px, 1fr) 1.2fr 52px;
+  padding: 11px 22px;
+  font-size: 13px;
+}
+.dna-chart {
+  position: relative;
+  background: #313137;
+  height: 5px;
+  border-radius: 5px;
+}
+.dna-chart:before {
+  content: '';
+  position: absolute;
+  height: 15px;
+  width: 1px;
+  background: #8c8c94;
+  top: -5px;
+  left: 50%;
+}
+.dna-chart i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  top: -3px;
+  transform: translateX(-50%);
+}
+.dna-row b {
+  text-align: right;
+}
+.compare-person {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  border-top: 2px solid var(--orange);
+  min-width: 0;
+}
+.compare-person:last-child {
+  border-top-color: var(--good);
+}
+.compare-person .row {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.compare-person .person {
+  flex: 1;
+}
+.compare-person .portrait {
+  height: 50px;
+  width: 50px;
+}
+.compare-person select {
+  width: 100%;
+}
+.comparison-row {
+  display: grid;
+  grid-template-columns: 43px 1fr 120px 1fr 43px;
+  text-align: center;
+  gap: 15px;
+  padding: 10px 24px;
+  align-items: center;
+}
+.comparison-row.caption {
+  grid-template-columns: 1fr 108px 1fr;
+  font-size: 15px;
+}
+.comparison-row b:first-child {
+  text-align: left;
+  color: var(--orange);
+}
+.comparison-row b:last-child {
+  text-align: right;
+  color: var(--good);
+}
+.comparison-row i {
+  height: 7px;
+  border-radius: 2px;
+  background: #303036;
+  display: flex;
+  overflow: hidden;
+}
+.comparison-row i span {
+  background: var(--good);
+}
+.comparison-row i:first-of-type {
+  justify-content: flex-end;
+}
+.comparison-row i:first-of-type span {
+  background: var(--orange);
+}
+.momentum {
+  padding: 19px 20px;
+  border-block: 1px solid var(--line);
+}
+.momentum > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.momentum .margin-chart {
+  flex-wrap: nowrap;
+  margin: 8px 0;
+}
+.margin-chart small {
+  line-height: 2.75;
+}
+.margin-chart svg {
+  height: 68px;
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 570px) {
+  .comparison-row {
+    padding-inline: 14px;
+    gap: 6px;
+    grid-template-columns: 34px 1fr 74px 1fr 34px;
+    font-size: 12px;
+  }
+  .comparison-row.caption {
+    grid-template-columns: 1fr 68px 1fr;
+    font-size: 13px;
+  }
+  .compare-person {
+    padding: 13px;
+  }
+  .compare-person .portrait {
+    height: 35px;
+    width: 35px;
+  }
+  .compare-person .person {
+    font-size: 12px;
+  }
+  .dna-row {
+    padding-inline: 16px;
+    font-size: 12px;
+  }
+  .list-row {
+    flex-wrap: wrap;
+  }
+  .watch-row .person {
+    flex-basis: 62%;
+  }
+  .watch-row .icon {
+    margin-left: auto;
+  }
+  .segments button {
+    min-width: 0;
+    font-size: 11px;
+    padding-inline: 8px;
+  }
+  .match-row {
+    flex-wrap: wrap;
+  }
+}
+
+.research-nav select {
+  display: none;
+}
+@media (max-width: 740px) {
+  .research-nav a {
+    display: none;
+  }
+  .research-nav select {
+    display: block;
+    width: 100%;
+  }
+  .research-nav {
+    padding: 0;
+    border: none;
+  }
+  .dna-select select {
+    flex-basis: 100%;
+  }
+}

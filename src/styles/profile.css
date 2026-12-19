@@ -1,0 +1,256 @@
+.player-card {
+  container: profile / inline-size;
+}
+.profile-banner {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 30px 4% 30px min(26%, 304px);
+  min-height: 202px;
+  isolation: isolate;
+}
+.profile-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(106deg, transparent 0 11px, #fff1 11px 12px);
+  mask-image: linear-gradient(90deg, #000, transparent 42%);
+  z-index: -1;
+}
+.profile-banner .hero-photo {
+  position: absolute;
+  bottom: 0;
+  left: -2.5%;
+  height: 97%;
+  width: min(31%, 340px);
+  font-size: 58px;
+  z-index: -1;
+}
+.profile-banner h1 {
+  font-size: clamp(28px, 3.85cqw, 49px);
+  margin: 8px 0 5px;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.player-identity p {
+  color: #c7c9d0;
+  font-size: 14px;
+}
+.player-identity small {
+  display: block;
+  margin-top: 6px;
+}
+.season-stats {
+  margin-left: auto;
+  display: flex;
+  gap: clamp(18px, 2.6cqw, 44px);
+}
+.season-stats .stat strong {
+  font-size: clamp(22px, 2.45cqw, 32px);
+  font-weight: 680;
+}
+.season-stats .stat {
+  gap: 3px;
+  align-items: flex-end;
+}
+.profile-toolbar,
+.profile-links,
+.profile-toolbar a,
+.profile-links button {
+  display: flex;
+  align-items: center;
+}
+.profile-toolbar {
+  padding: 10px 21px;
+  border-top: 1px solid var(--line);
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 560;
+  color: #d8dae0;
+}
+.profile-links {
+  margin-left: auto;
+  gap: 24px;
+}
+.profile-links :is(a, button):hover,
+.profile-toolbar > a:hover {
+  color: var(--orange);
+}
+.profile-toolbar a,
+.profile-links button {
+  gap: 7px;
+  min-height: 36px;
+}
+.profile-toolbar select {
+  padding: 7px 11px;
+  min-height: 36px;
+  font-size: 12px;
+}
+.profile-links .bookmark {
+  border: 1px solid #414247;
+  width: 36px;
+}
+.form-overview .panel {
+  align-self: stretch;
+}
+.timeline .chart {
+  margin: 4px 21px 18px 13px;
+}
+.timeline .chart small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dash {
+  width: 21px;
+  border-top: 1px dashed var(--text);
+}
+.chart-summary {
+  display: flex;
+  gap: 11%;
+  padding: 4px 22px 24px;
+}
+.chart-summary .stat {
+  gap: 3px;
+}
+.chart-summary .stat:first-child strong {
+  color: var(--orange);
+}
+.form-splits td {
+  padding-block: 10px;
+}
+#game-log {
+  scroll-margin-top: 20px;
+}
+@container profile (max-width:900px) {
+  .profile-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 20px 18px 20px 34%;
+    gap: 15px;
+  }
+  .profile-banner .hero-photo {
+    width: 39%;
+    left: -4%;
+  }
+  .profile-banner h1 {
+    font-size: clamp(23px, 5cqw, 36px);
+  }
+  .season-stats {
+    margin: 0;
+    gap: 9%;
+  }
+  .season-stats .stat {
+    align-items: start;
+  }
+  .profile-links {
+    gap: 12px;
+  }
+  .profile-links svg:not(.bookmark svg) {
+    display: none;
+  }
+  .profile-toolbar {
+    gap: 12px;
+  }
+}
+@container profile (max-width:690px) {
+  .profile-toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 12px 16px;
+  }
+  .profile-links {
+    width: 100%;
+    grid-column: span 2;
+    justify-content: space-between;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .profile-toolbar select {
+    width: 100%;
+    min-height: 40px;
+  }
+  .profile-toolbar > a span {
+    display: none;
+  }
+  .profile-banner {
+    padding: 18px 0 0;
+    gap: 16px;
+  }
+  .profile-banner .hero-photo {
+    height: calc(100% - 72px);
+    width: 48%;
+    left: -8%;
+    bottom: 72px;
+  }
+  .player-identity {
+    padding: 0 14px 0 37%;
+    min-height: 97px;
+  }
+  .player-identity .team-name {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .player-identity p,
+  .player-identity small {
+    font-size: 12px;
+  }
+  .profile-banner h1 {
+    font-size: clamp(22px, 6.5cqw, 32px);
+    letter-spacing: -0.04em;
+  }
+  .season-stats {
+    padding: 12px 17px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    height: 72px;
+    justify-content: space-between;
+  }
+  .profile-banner:not(:has(.season-stats)) {
+    padding-bottom: 16px;
+  }
+  .profile-banner:not(:has(.season-stats)) .hero-photo {
+    bottom: 0;
+    height: 95%;
+  }
+}
+@media (max-width: 570px) {
+  .chart-summary {
+    padding: 4px 17px 14px;
+  }
+  .timeline .chart {
+    margin: 0 12px 14px 4px;
+  }
+  .timeline .panel-head {
+    gap: 6px;
+  }
+  .timeline .segments button {
+    min-width: 38px;
+    font-size: 11px;
+    padding: 7px;
+  }
+  .screen-player .split-row {
+    font-size: 12px;
+    padding-inline: 16px;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .form-overview .timeline {
+    order: -1;
+  }
+}
+
+.profile-banner .hero-photo:not(:has(img)) {
+  left: 0;
+  max-width: 25%;
+  font-size: clamp(24px, 8cqw, 76px);
+  color: #b8bac9;
+}
+@container profile (max-width:900px) {
+  .profile-banner .hero-photo:not(:has(img)) {
+    max-width: 34%;
+    font-size: clamp(24px, 11cqw, 56px);
+  }
+}
